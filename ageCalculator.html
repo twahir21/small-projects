@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator | BlackCoder</title>
+</head>
+<style>
+    *{
+        font-family: monospace; 
+        padding: 0;
+        margin: 0;
+    }
+
+    body{
+        display: flex;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    .container{
+        margin-top: 40px;
+        margin: 10px;
+        background-color: #cabba7;
+        padding: 23px 20px;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 3px 0px 2px  #a3a1a0,
+                    -3px 0px 2px  #a3a1a0,
+                    0px 3px 2px  #a3a1a0,
+                    0px -3px 2px  #a3a1a0;
+        width: 400px;
+        height: fit-content;
+    }
+
+    .container h2{
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    input{
+        padding: 5px;
+        border-radius: 5px;
+        outline: none;
+        border: none;
+    }
+
+    button{
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: none;
+        background: #41595a;
+        color: white;
+        transition: all .6s ease;
+    }
+
+    button:hover{
+        cursor: pointer;
+        opacity: .5;
+    }
+</style>
+<body>
+    <div class="container">
+        <h2>Age Calculator</h2>
+        <h4>Enter your date of birth</h4>
+        <input type="date" placeholder="Enter your date of birth">
+
+        <button>Calculate Age</button>
+
+        <h3 class="result"></h3>
+
+        <h4 class="ageGrp"></h4>
+    </div>
+
+    <script>
+        // DOM declarations
+        const result = document.querySelector(".result");
+        const button = document.querySelector("button");
+        const input = document.querySelector("input");
+        const ageGrp = document.querySelector(".ageGrp");
+
+        // variable declarations
+        let age;
+
+
+
+
+        // functions
+        const calcAge = () => {
+
+            const str = input.value;
+            const year = new Date().getFullYear() - str.slice(0, 4);
+            let month = (new Date().getMonth() + 1) - str.slice(5, 7);
+            let day = new Date().getDate() - str.slice(8);
+
+            if ( month < 0 || (month === 0 && new Date().getDate() < str.slice(5, 7))) {
+                    year--;
+                }
+
+             calcAgeGrp();
+
+            age = `
+                ${year} ${year > 1 ? "years" : "year"},
+                ${Math.abs(month)} ${month > 1 ? "months" : "month"} ${month < 0 ? "remained" : ""} 
+                and ${Math.abs(day)} ${day < 0 ? "remained" : ""} ${day > 1 ? "days" : "day"}
+                `;
+        
+
+
+        function calcAgeGrp () {
+            switch(true){
+                case year >= 0 && year <= 9: // ECMAScript of 2021 ranges in switches
+                    ageGrp.innerHTML = "you are toddler";
+                    break;
+
+                case year >= 10 && year <= 17: 
+                    ageGrp.innerHTML = "you are teenager";
+                    break;
+
+                case year >= 18 && year <= 40:
+                    ageGrp.innerHTML = "You are youth";
+                    break;
+
+                case year >= 41 && year <= 69:
+                    ageGrp.innerHTML = "You are Adult";
+                    break;
+
+                case year >= 70 && year <= 120:
+                    ageGrp.innerHTML = "You are old! Danger zone!";
+                    break;
+
+                default:
+                    ageGrp.innerHTML = "Invalid age!";
+            }
+        }
+    }
+
+        button.addEventListener("click", function(e){
+            if(input.value === "") {
+                alert("invalid date!")
+            }
+
+            else{
+                calcAge();
+
+
+                result.innerHTML = `You have ${age} old!`;
+            }
+            
+        })
+    
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark and white mode | BlackCoder</title>
+</head>
+<style>
+    .dark{
+        background: #333;
+    }
+
+    body{
+        display: flex;
+        align-items: center;
+        justify-self: center;
+        height: 90vh;
+        transition: all 1s ease-in-out;
+        animation-delay: .3s;
+    }
+
+    .switch{
+        background: #6c6d75;
+        width: 80px;
+        border: 3px solid #6c6d75;
+        height: 15px;
+        border-radius: 20px;
+        position: relative;
+        caret-color: transparent;
+    }
+
+    .flip{
+        transform: translateX(100%);
+    }
+
+    .round{
+        background: #bec2be;
+        position: absolute;
+        width: 47px;
+        top: -15px;
+        padding: 0;
+        left: -5px;
+        height: 47px;
+        border-radius: 50%;
+        transition: all .8s ease;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="switch">
+            <div class="round"></div>
+        </div>
+    </div>
+    <script>
+        const round = document.querySelector(".round");
+        const pointer = document.querySelector(".switch");
+        const body = document.querySelector("body");
+
+        round.addEventListener("click", () => {
+            round.classList.toggle("flip");
+            body.classList.toggle("dark");
+        })
+
+        pointer.addEventListener("click", () => {
+            round.classList.toggle("flip");
+            body.classList.toggle("dark");
+        })
+    </script>
+</body>
+</html>

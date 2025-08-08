@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player | BlackCoder</title>
+</head>
+
+<style>
+    *{
+        font-family: monospace;
+    }
+
+    body{
+        padding-right: 15px;
+    }
+
+
+    audio{
+        display: block;
+        margin: 20px 0;
+    }
+
+    ol li{
+        padding: 10px;
+        margin: 10px;
+    }
+
+    ol li{
+        background: #c0b9b9;
+        border-radius: 5px;
+        transition: all .7s ease;
+        max-width: 400px;
+    }
+
+    ol li:hover{
+        opacity: .8;
+        cursor: pointer;
+    }
+
+    ol li:nth-child(2n) {
+        background: #2e3e50;
+        color: #c0b9b9;
+    }
+
+    button:hover{
+        cursor: pointer;
+    }
+
+</style>
+<body>
+    <div class="container">
+        <h2>Music Player</h2>
+
+        <p>click the song to play</p>
+
+        <div class="songs">
+            <audio src="./sounds/Ahmed Bukhatir - Taweel Al Shawq (Lyrics) _ English Translation _ Nasheed Without Music.mp3" controls autoplay muted></audio>
+
+            <div class="button">
+                <button class="prev">Previous</button>
+                <button class="next">Next</button>
+            </div>
+        </div>
+
+        <div class="lists">
+            <h2>Lists: click to play!</h2>
+            <ol>
+                <li>Taweel Al Shawq</li>
+                <li>Ya Adheeman</li>
+                <li>Zayed Al Wafa</li>
+                <li>Rahmatun Lil’Alamee</li>
+                <li>Sherine</li>
+                <li>Shukran</li>
+                <li>Tabassam</li>
+                <li>Tabsirah</li>
+                <li>الف صلى الله على قكمالي</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const next = document.querySelector(".next");
+        const prev = document.querySelector(".prev");
+        const audio = document.querySelector("audio");
+        const li = document.querySelectorAll("li");
+
+        const sounds = [
+            "./sounds/Ahmed Bukhatir - Taweel Al Shawq (Lyrics) _ English Translation _ Nasheed Without Music.mp3",
+            "./sounds/Ahmed Bukhatir - Ya Adheeman (Lyrics) _ English Translation - Vocals Only _ Arabic Nasheed.mp3",
+            "./sounds/Ahmed Bukhatir - Zayed Al Wafa (Lyrics) _ English Translation - Vocals Only _ Arabic Nasheed.mp3",
+            "./sounds/Maher Zain _ Rahmatun Lil’Alameen Official Music Video _ ماهر زين   رحمةٌ للعالمين.mp3",
+            "./sounds/sherine.mp3",
+            "./sounds/shukran.mp3",
+            "./sounds/tabassam.mp3",
+            "./sounds/tabsirah.mp3",
+            "./sounds/الف صلى الله على قكمالي.mp3"
+        ]
+
+        let soundIndex = 0;
+
+
+        next.addEventListener("click", () => {
+            soundIndex++;
+            audio.src = sounds[soundIndex]
+
+            if(soundIndex > sounds.length - 1){
+                soundIndex = 0;
+                audio.src = sounds[soundIndex];
+            }
+        })
+
+        prev.addEventListener("click", () => {
+            soundIndex--;
+            audio.src = sounds[soundIndex]
+
+            if(soundIndex < 0){
+                soundIndex = sounds.length - 1;
+                audio.src = sounds[soundIndex];
+            }
+        })
+
+        li.forEach(
+            (item, index) => item.addEventListener("click", () => {
+               audio.src = sounds[index]
+            })
+        )
+
+    
+    </script>
+</body>
+</html>

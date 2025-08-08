@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double Click | BlackCoder</title>
+</head>
+<body>
+    <style>
+        *{
+            font-family: monospace;
+        }
+
+        body{
+            background: linear-gradient(120deg, lightblue, lightgreen);
+            color: #00008b;
+        }
+
+        p{
+            font-weight: 100;
+        }
+
+
+
+        .note textarea, #starter{
+            color: #333;
+            background: #ffffff90;
+            padding: 7px;
+            border-radius: 4px;
+            margin: 12px;
+        }
+
+        #starter{
+            max-width: fit-content;
+        }
+
+        #starter:hover{
+            cursor: pointer;
+            caret-color: transparent;
+        }
+
+    </style>
+    <h2>Note taking App</h2>
+    <p>Double Click to delete the note</p>
+
+    <div class="note">
+        <p id="starter">Add</p>
+    </div>
+    <script>
+        const starter = document.getElementById("starter");
+        const note = document.querySelector(".note");
+
+        starter.addEventListener("click", () => {
+            let textarea = document.createElement("textarea");
+            note.appendChild(textarea);
+
+            textarea.placeholder = "Enter your note here!"
+
+            textarea.addEventListener("dblclick", () => {
+                textarea.remove()
+            })
+
+        })
+    </script>
+</body>
+</html>

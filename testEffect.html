@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Effect | BlackCoder</title>
+</head>
+<style>
+    *{
+        font-family: monospace;
+    }
+</style>
+<body>
+    <span></span>
+
+    <script>
+        const span = document.querySelector("span");
+
+        const careers = ["YouTuber", "Web Developer", "Freelancer", "Instructor"];
+
+
+        let careerIndex = 0;
+
+        let charIndex = 0;
+ 
+        updateText();
+
+        function updateText () {
+            charIndex++;
+
+            span.innerHTML = `
+                <h2>I am ${careers[careerIndex].slice(0, 1) === "I" ? "an" : "a"} 
+                    ${careers[careerIndex].slice(0, charIndex)} </h2>
+            `;
+
+            if(charIndex === careers[careerIndex].length){
+                careerIndex ++;
+                charIndex = 0;
+            }
+
+            if(careerIndex === careers.length){
+                careerIndex = 0;
+            }
+
+            setTimeout(updateText, 400)
+        }
+    </script>
+</body>
+</html>
